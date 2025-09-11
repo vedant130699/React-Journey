@@ -1,8 +1,9 @@
-export default function TabButton({children}){
+export default function TabButton({children, onSelect}){
     function handleClick(){
-        console.log("Hello world");
+        console.log("hellow world --- select");
+        
         
     }
-    return (<li><button onClick={handleClick}>{children}</button></li>);
+    return (<li><button onClick={onSelect}>{children}</button></li>);
 }
 
