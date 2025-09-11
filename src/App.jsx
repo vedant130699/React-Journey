@@ -9,8 +9,8 @@ import TabButtons from "./Components/TabButtons.jsx";
 
 
 function App() {
-  function handleSelect(){
-    console.log("Hello world --- selected");
+  function handleSelect(components){
+    console.log(components + " was selected");
     
   }
   return (
@@ -34,10 +34,10 @@ function App() {
         <section id="examples">
           <h2>Examples</h2>
           <menu>
-            <TabButtons onSelect={handleSelect}>Components</TabButtons>
-            <TabButtons>JSX</TabButtons>
-            <TabButtons>Props</TabButtons>
-            <TabButtons>State</TabButtons>
+            <TabButtons onSelect={()=>handleSelect('components')}>Components</TabButtons>
+            <TabButtons onSelect={()=>handleSelect('jsx')}>JSX</TabButtons>
+            <TabButtons onSelect={()=>handleSelect('props')}>Props</TabButtons>
+            <TabButtons onSelect={()=>handleSelect('state')}>State</TabButtons>
           </menu>
           Dynamic content
         </section>
