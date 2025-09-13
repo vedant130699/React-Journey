@@ -4,14 +4,19 @@ import {CORE_CONCEPTS} from "./assets/data.js"
 import Header from "./Components/Header.jsx"
 import CoreConcept from "./Components/CoreConcept.jsx";
 import TabButtons from "./Components/TabButtons.jsx";
+import { useState} from 'react';
+import { EXAMPLES } from "./assets/data.js"
 
 
 
 
 function App() {
+  const [selectedTopic, setSelectedTopic] = useState("components");
+
   function handleSelect(components){
     console.log(components + " was selected");
-    
+    const tabContent = setSelectedTopic(components);
+    console.log(tabContent);
   }
   return (
     <div>
@@ -39,7 +44,14 @@ function App() {
             <TabButtons onSelect={()=>handleSelect('props')}>Props</TabButtons>
             <TabButtons onSelect={()=>handleSelect('state')}>State</TabButtons>
           </menu>
-          Dynamic content
+          <div id="tab-content">
+            <h3>{EXAMPLES[selectedTopic].title}</h3>
+            <p>{EXAMPLES[selectedTopic].description}</p>
+            <pre>
+              <code>{EXAMPLES[selectedTopic].code}</code>
+            </pre>
+
+          </div>
         </section>
       </main>
     </div>
