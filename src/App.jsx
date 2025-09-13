@@ -39,10 +39,10 @@ function App() {
         <section id="examples">
           <h2>Examples</h2>
           <menu>
-            <TabButtons onSelect={()=>handleSelect('components')}>Components</TabButtons>
-            <TabButtons onSelect={()=>handleSelect('jsx')}>JSX</TabButtons>
-            <TabButtons onSelect={()=>handleSelect('props')}>Props</TabButtons>
-            <TabButtons onSelect={()=>handleSelect('state')}>State</TabButtons>
+            <TabButtons isSelected={selectedTopic === 'components'} onSelect={()=>handleSelect('components')}>Components</TabButtons>
+            <TabButtons isSelected={selectedTopic === "jsx"} onSelect={()=>handleSelect('jsx')}>JSX</TabButtons>
+            <TabButtons isSelected={selectedTopic === "props"} onSelect={()=>handleSelect('props')}>Props</TabButtons>
+            <TabButtons  isSelected={selectedTopic === "state"} onSelect={()=>handleSelect('state')}>State</TabButtons>
           </menu>
           {!selectedTopic ? <p>Please select a topic</p> : (
 <div id="tab-content">

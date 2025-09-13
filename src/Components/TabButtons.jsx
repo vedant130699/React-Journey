@@ -1,9 +1,10 @@
-export default function TabButton({children, onSelect}){
-    function handleClick(){
+export default function TabButton({children, onSelect, isSelected}){
+    function handleClick(selectedButton){
+        //selected button => 'components', 'hsx', 'props,'state'
         console.log("hellow world --- select");
         
         
     }
-    return (<li><button onClick={onSelect}>{children}</button></li>);
+    return (<li><button className={isSelected? "active" : ''} onClick={onSelect}>{children}</button></li>);
 }
 
